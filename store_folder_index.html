@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المتجر الشامل — طاولات، أكل، زينة والمزيد</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --card: #162032;
+      --border: rgba(148, 163, 184, 0.22);
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --gold: #facc15;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    body {
+      background: linear-gradient(180deg, #172554 0%, var(--bg) 280px);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 220px;
+      max-width: 420px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+    }
+
+    .cart-btn {
+      background: var(--accent);
+      color: #082f49;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cart-badge {
+      background: #082f49;
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 18px 60px;
+    }
+
+    .hero {
+      background: rgba(30, 41, 59, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: 26px;
+      margin-bottom: 6px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #082f49;
+      border-color: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .thumb {
+      height: 145px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 54px;
+      position: relative;
+    }
+
+    .tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .card-body {
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+      flex: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      gap: 8px;
+    }
+
+    .price {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .add-btn {
+      background: var(--green);
+      color: #052e16;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      justify-content: flex-start;
+      z-index: 50;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer {
+      width: 100%;
+      max-width: 390px;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 18px;
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .close-btn {
+      background: #0f172a;
+      color: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 11px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cart-row {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: #fff;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .drawer-foot {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      background: var(--green);
+      color: #052e16;
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--green);
+      color: #052e16;
+      font-weight: 800;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      display: none;
+      z-index: 80;
+    }
+
+    .toast.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">المتجر الشامل</div>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="ابحث عن طاولات، أكل، زينة..." />
+      </div>
+      <button class="cart-btn" id="openCartBtn">
+        🛒 السلة <span class="cart-badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>أهلاً بك في المتجر الشامل</h1>
+      <p>تسوّق الطاولات، الأكل، الزينة، والمنتجات المتنوعة في مكان واحد. اختر المنتجات وأضفها إلى السلة بسهولة.</p>
+    </section>
+
+    <div class="filters" id="filterBar">
+      <button class="filter-btn active" data-cat="الكل">الكل</button>
+      <button class="filter-btn" data-cat="طاولات">طاولات</button>
+      <button class="filter-btn" data-cat="أكل">أكل</button>
+      <button class="filter-btn" data-cat="زينة">زينة</button>
+      <button class="filter-btn" data-cat="متنوع">متنوع</button>
+    </div>
+
+    <div class="grid" id="productGrid"></div>
+  </main>
+
+  <div class="drawer-backdrop" id="cartDrawer">
+    <div class="drawer">
+      <div class="drawer-head">
+        <h3>سلة المشتريات</h3>
+        <button class="close-btn" id="closeCartBtn">إغلاق ✕</button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="drawer-foot">
+        <div class="total-row">
+          <span>المجموع:</span>
+          <span id="cartTotal">$0.00</span>
+        </div>
+        <button class="checkout-btn" id="checkoutBtn">تأكيد الطلب</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">تمت الإضافة إلى السلة</div>
+
+  <script>
+    const PRODUCTS = [
+      { id: 1, name: 'طاولة خشبية للضيافة', category: 'طاولات', price: 145.00, icon: '🪵', bg: 'linear-gradient(135deg,#78350f,#d97706)', desc: 'طاولة متينة بتصميم عملي لغرف الجلوس والاستقبال.' },
+      { id: 2, name: 'طاولة عمل ودراسة', category: 'طاولات', price: 120.00, icon: '🪑', bg: 'linear-gradient(135deg,#1e3a8a,#3b82f6)', desc: 'سطح واسع ومريح للدراسة أو المكتب المنزلي.' },
+      { id: 3, name: 'صندوق فواكه طازجة', category: 'أكل', price: 24.50, icon: '🍎', bg: 'linear-gradient(135deg,#15803d,#4ade80)', desc: 'تشكيلة مختارة من الفواكه الموسمية الطازجة.' },
+      { id: 4, name: 'مخبوزات وحلويات يومية', category: 'أكل', price: 18.00, icon: '🥐', bg: 'linear-gradient(135deg,#b45309,#facc15)', desc: 'معجنات وفطائر طازجة محضّرة يومياً.' },
+      { id: 5, name: 'إضاءة زينة دافئة', category: 'زينة', price: 19.99, icon: '✨', bg: 'linear-gradient(135deg,#7e22ce,#c084fc)', desc: 'سلسلة إضاءة لإضافة لمسة جمالية للغرف والمناسبات.' },
+      { id: 6, name: 'مزهرية ونباتات زينة', category: 'زينة', price: 29.00, icon: '🪴', bg: 'linear-gradient(135deg,#0f766e,#2dd4bf)', desc: 'قطعة ديكور أنيقة تمنح المكان حيوية.' },
+      { id: 7, name: 'حقيبة يومية متعددة الجيوب', category: 'متنوع', price: 38.00, icon: '🎒', bg: 'linear-gradient(135deg,#334155,#64748b)', desc: 'عملية للتنقل اليومي وحفظ الأغراض الشخصية.' },
+      { id: 8, name: 'مجموعة أدوات منزلية', category: 'متنوع', price: 32.50, icon: '📦', bg: 'linear-gradient(135deg,#0369a1,#7dd3fc)', desc: 'مستلزمات عملية ومفيدة للاستخدام اليومي.' }
+    ];
+
+    let activeCategory = 'الكل';
+    let searchQuery = '';
+    let cart = JSON.parse(localStorage.getItem('all_in_one_store_cart') || '{}');
+
+    const productGrid = document.getElementById('productGrid');
+    const searchInput = document.getElementById('searchInput');
+    const filterBar = document.getElementById('filterBar');
+    const cartCount = document.getElementById('cartCount');
+    const cartDrawer = document.getElementById('cartDrawer');
+    const cartItems = document.getElementById('cartItems');
+    const cartTotal = document.getElementById('cartTotal');
+    const toast = document.getElementById('toast');
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => toast.classList.remove('show'), 1800);
+    }
+
+    function saveCart() {
+      localStorage.setItem('all_in_one_store_cart', JSON.stringify(cart));
+      updateCartUI();
+    }
+
+    function addToCart(id) {
+      cart[id] = (cart[id] || 0) + 1;
+      saveCart();
+      showToast('تمت الإضافة إلى السلة');
+    }
+
+    function changeQty(id, delta) {
+      if (!cart[id]) return;
+      cart[id] += delta;
+      if (cart[id] <= 0) delete cart[id];
+      saveCart();
+    }
+
+    function renderProducts() {
+      const filtered = PRODUCTS.filter((p) => {
+        const matchCat = activeCategory === 'الكل' || p.category === activeCategory;
+        const matchSearch = p.name.includes(searchQuery.trim()) ||
+                            p.desc.includes(searchQuery.trim()) ||
+                            p.category.includes(searchQuery.trim());
+        return matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        productGrid.innerHTML = '<p style="color:#94a3b8;">لا توجد منتجات مطابقة لبحثك.</p>';
+        return;
+      }
+
+      productGrid.innerHTML = filtered.map((p) => `
+        <article class="card">
+          <div class="thumb" style="background:${p.bg}">
+            <span class="tag">${p.category}</span>
+            <span>${p.icon}</span>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">${p.name}</h2>
+            <p class="card-desc">${p.desc}</p>
+            <div class="card-footer">
+              <span class="price">$${p.price.toFixed(2)}</span>
+              <button class="add-btn" onclick="addToCart(${p.id})">+ أضف للسلة</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function updateCartUI() {
+      const entries = Object.entries(cart);
+      let totalQty = 0;
+      let totalPrice = 0;
+
+      if (entries.length === 0) {
+        cartItems.innerHTML = '<p style="color:#94a3b8;text-align:center;margin-top:30px;">السلة فارغة حالياً.</p>';
+      } else {
+        cartItems.innerHTML = entries.map(([idStr, qty]) => {
+          const item = PRODUCTS.find((p) => p.id === Number(idStr));
+          if (!item) return '';
+          totalQty += qty;
+          totalPrice += item.price * qty;
+          return `
+            <div class="cart-row">
+              <div>
+                <div style="font-weight:800;font-size:14px;">${item.icon} ${item.name}</div>
+                <div style="color:#facc15;font-size:13px;font-weight:700;">$${(item.price * qty).toFixed(2)}</div>
+              </div>
+              <div class="qty-controls">
+                <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+                <span style="min-width:18px;text-align:center;font-weight:800;">${qty}</span>
+                <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      cartCount.textContent = String(totalQty);
+      cartTotal.textContent = `$${totalPrice.toFixed(2)}`;
+    }
+
+    filterBar.addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeCategory = btn.dataset.cat;
+      renderProducts();
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderProducts();
+    });
+
+    document.getElementById('openCartBtn').addEventListener('click', () => {
+      cartDrawer.classList.add('open');
+    });
+
+    document.getElementById('closeCartBtn').addEventListener('click', () => {
+      cartDrawer.classList.remove('open');
+    });
+
+    cartDrawer.addEventListener('click', (e) => {
+      if (e.target === cartDrawer) cartDrawer.classList.remove('open');
+    });
+
+    document.getElementById('checkoutBtn').addEventListener('click', () => {
+      if (Object.keys(cart).length === 0) {
+        showToast('السلة فارغة');
+        return;
+      }
+      cart = {};
+      saveCart();
+      cartDrawer.classList.remove('open');
+      showToast('تم تأكيد طلبك بنجاح');
+    });
+
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
